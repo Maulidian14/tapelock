@@ -1,0 +1,93 @@
+# TapeLock — milestone escrow gated by a taped-out circuit
+
+> OKX X Layer TapeOut Accelerate hackathon (16 Oct – 7 Dec 2026) — solo entry.
+> Submit deadline: **7 Dec 2026 23:59 UTC (8 Dec 06:59 WIB)**. Status: **M0 kickoff — design + scaffold, day 1 (2 Dec 2026)**.
+
+## The problem
+
+Freelancers and clients fight over milestone payments. Classic escrow fixes
+trust but the release rule is a black box: a multisig, a platform's
+discretion, or an `if` statement in a contract that only the deployer
+understands. The party holding the funds can always change their mind about
+what "done" means.
+
+## The product
+
+**TapeLock** is a milestone escrow where the release decision is not code —
+it is a **digital logic circuit taped out on X Layer via the TapeOut
+protocol**. A 2-of-3 approval circuit (client, freelancer, arbiter) is
+etched on-chain as a Circuit NFT on a TapeLock processor created through the
+official TapeOut factory. The escrow contract asks the processor to evaluate
+the circuit; funds release **only when the circuit outputs 1**.
+
+- Client deposits OKB (USDT on X Layer as a stretch) into an escrow.
+- Client, freelancer and arbiter each approve on-chain (one bit each).
+- `release()` calls `processor.eval(circuitId, approvalBits)`.
+  Output `1` → funds move. Output `0` → revert with diagnostic bits.
+- The rule is public, immutable and auditable by anyone — it cannot be
+  reworded after the money is in.
+
+## Why a circuit, not an if-statement
+
+This is the same pattern ViperX proved on X Layer mainnet: risk limits
+built into NAND netlists, evaluated by the TapeOut processor, gating a vault
+(`CircuitRiskRejected` on failure). TapeLock applies the pattern to a
+consumer problem instead of trading: the spending policy is hardware-style
+logic, not deployer-controlled code.
+
+## Stack
+
+- **Chain:** OKX X Layer mainnet (chain ID 196). Testnet (1952) for early
+  contract tests where possible — note: the TapeOut factory lives on mainnet.
+- **Circuits:** TapeOut protocol — 2-of-3 majority gate, 6 two-input NAND
+  gates (see `circuits/2of3-majority.md`). Processor created via the
+  official factory `0x1f09daefa827f02cbb40967cc91b259763760761` (verified
+  live via public RPC, 2 Dec 2026).
+- **Contracts:** Solidity + Foundry (`contracts/`). Guardian pattern:
+  `TapeLockGuardian` wraps `processor.eval`; `TapeLockEscrow` holds funds.
+- **Frontend:** Vite + React + TypeScript + viem, static build → Vercel
+  (primary) and a DeWEB TAP-10 package (stretch).
+- **Demo video:** ≤ 3 min, real on-chain flow (see `docs/PLAN.md`).
+
+## Repo layout
+
+```
+tapelock/
+├── README.md                  # this file
+├── docs/
+│   ├── DESIGN.md              # full design: users, revenue, architecture
+│   └── PLAN.md                # milestones M0–M5 + schedule + risks
+├── circuits/
+│   └── 2of3-majority.md       # truth table + NAND netlist derivation
+├── contracts/
+│   ├── README.md
+│   └── src/
+│       ├── TapeLockEscrow.sol   # DRAFT — pending M1 processor ABI check
+│       ├── TapeLockGuardian.sol # DRAFT
+│       └── ITapeOutProcessor.sol# DRAFT — exact eval() signature TBD in M1
+└── app/                       # Vite + React frontend (scaffold)
+```
+
+## Status (2 Dec 2026, M0)
+
+- [x] Official rules re-read live (web3.okx.com/xlayer/build-x-series)
+- [x] TapeOut factory verified live on X Layer mainnet (chain 196)
+- [x] ViperX guardian pattern studied (public docs) — circuit-gated vault works
+- [x] Design + repo scaffold (this commit)
+- [ ] M1: processor ABI + NAND cost + ViperX repo audit (3 Dec)
+- [ ] M2: contracts + local tests (4 Dec)
+- [ ] M3: frontend (5–6 Dec, light on 5 Dec — StockScout submit day)
+- [ ] M4: deploy + tape out the real 2-of-3 circuit (6 Dec, user self-sign)
+- [ ] M5: demo video + submission (7 Dec)
+
+**No mainnet transaction is made by the agent.** Deploy + tape-out are
+user self-sign steps, after the user approves the (small) OKB/NAND cost
+established in M1. No final submit without the user's approval.
+
+## Links
+
+- Rules: https://web3.okx.com/xlayer/build-x-series
+- TapeOut: https://tapeout.net/ · Explorer: https://tapeoutscan.io/
+- TapeKit (DeWEB browser kernel): https://github.com/TapeOutProtocol/TapeKit
+- X Layer explorer: https://www.oklink.com/xlayer
+- Reference pattern: https://docs.viperx.site/security/tapeout-guardian
