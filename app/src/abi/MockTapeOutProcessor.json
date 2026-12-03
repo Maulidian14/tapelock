@@ -1,0 +1,55 @@
+[
+  {
+    "type": "function",
+    "name": "eval",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "input",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "majority",
+    "inputs": [
+      {
+        "name": "a",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "b",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "c",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "pure"
+  }
+]
