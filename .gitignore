@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+# Foundry build artifacts + vendored test lib (fetch with `forge install`)
+contracts/out/
+contracts/cache/
+contracts/lib/

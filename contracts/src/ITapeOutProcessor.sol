@@ -1,15 +1,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title ITapeOutProcessor — DRAFT, UNVERIFIED (M0)
-/// @notice The exact `eval` signature is TBD in M1. It must be taken from
-/// the ViperX reference implementation (TapeOutCircuitGuardian.sol) and the
-/// TapeOut TAPs, then confirmed with a read call against the live factory
-/// (0x1f09daefa827f02cbb40967cc91b259763760761) before any contract is
-/// written. Do NOT deploy against this sketch.
+/// @title ITapeOutProcessor — WORKING INTERFACE (M2)
+/// @notice Minimal interface the guardian + mock depend on. It mirrors
+/// what the TapeOut docs describe as `processor.eval`: a read call
+/// taking a circuit ID and little-endian encoded inputs, returning the
+/// circuit outputs as bytes.
+/// @dev The exact real-processor `eval` signature is STILL UNVERIFIED
+/// (M1 research, 3 Dec 2026: the ViperX reference could not be found
+/// in public search; the live factory ABI is checked in M4). This
+/// interface is deliberately the smallest possible surface so that
+/// swapping in the real ABI in M4 touches exactly ONE file
+/// (this interface) + the guardian's encoding helper, and no test
+/// changes: the mock implements this same interface, so the whole
+/// suite re-runs unchanged against the real processor.
+/// Input encoding (this interface): one byte, bit0 = client (a),
+/// bit1 = freelancer (b), bit2 = arbiter (c). Output: one byte,
+/// 0x01 = circuit approves (release), 0x00 = circuit rejects.
 interface ITapeOutProcessor {
-    /// @dev PLACEHOLDER signature — replace with the real one in M1.
-    /// ViperX docs describe `processor.eval` as a read call taking a
-    /// circuit ID and little-endian encoded inputs.
     function eval(uint256 circuitId, bytes calldata input) external view returns (bytes memory);
 }
