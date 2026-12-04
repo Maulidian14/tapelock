@@ -26,9 +26,10 @@ import "../src/TapeLockEscrow.sol";
 ///   - It deploys NO mock. The old script/Deploy.s.sol deploys the MOCK
 ///     processor + circuit 0 for Anvil/M3 ONLY — NEVER run Deploy.s.sol
 ///     on mainnet.
-///   - The 1% release fee goes to the deployer (msg.sender), same as
-///     Deploy.s.sol. The fee recipient is logged below; change it only
-///     by editing this script before broadcast.
+///   - The 1% release fee goes to the operator's main wallet
+///     (0x6203092818763Ca0A62521489BD4E9E6739ac31C), NOT to the deployer.
+///     The VM wallet only pays gas. The fee recipient is logged below;
+///     change it only by editing this script before broadcast.
 ///   - No funds are moved by this script: it only deploys the two
 ///     contracts. Funding an escrow (0.01 OKB demo) is a separate step
 ///     in the frontend journey test (M4 Blok 7).
@@ -45,7 +46,9 @@ contract DeployMainnet is Script {
         require(block.chainid == 196, "not X Layer mainnet (chain 196)");
         require(processorAddress.code.length > 0, "processor has no code");
 
-        address feeRecipient = msg.sender;
+        // Fee recipient is the operator's main wallet, NOT the deployer:
+        // the VM wallet deploys (pays gas) but all 1% fees go to the user.
+        address feeRecipient = 0x6203092818763Ca0A62521489BD4E9E6739ac31C;
 
         vm.startBroadcast();
         TapeLockGuardian guardian = new TapeLockGuardian(processorAddress, circuitId);
