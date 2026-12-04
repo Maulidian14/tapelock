@@ -40,6 +40,10 @@ contract DeployMainnet is Script {
         // Circuit 0 is this codebase's own sentinel for "not taped out
         // yet" (Deploy.s.sol). A real tape-out always returns a nonzero ID.
         require(circuitId != 0, "CIRCUIT_ID is 0 (not taped out yet?)");
+        // Mainnet safety guards (Kiro CLI review, 4 Dec 2026): never
+        // deploy on the wrong chain or against a processor with no code.
+        require(block.chainid == 196, "not X Layer mainnet (chain 196)");
+        require(processorAddress.code.length > 0, "processor has no code");
 
         address feeRecipient = msg.sender;
 
