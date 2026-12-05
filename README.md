@@ -1,9 +1,9 @@
 # TapeLock — milestone escrow gated by a taped-out circuit
 
 > OKX X Layer TapeOut Accelerate hackathon (16 Oct – 7 Dec 2026) — solo entry.
-> Submit deadline: **7 Dec 2026 23:59 UTC (8 Dec 06:59 WIB)**. Status: **M4 in
-> progress (5 Dec 2026)** — contracts + frontend done (27/27 tests), tape-out +
-> mainnet deploy next; submission form:
+> Submit deadline: **7 Dec 2026 23:59 UTC (8 Dec 06:59 WIB)**. Status: **M4
+> COMPLETE (5 Dec 2026)** — tape-out + Guardian/Escrow deployed on mainnet
+> (circuit ID 1, eval 8/8 MAJ); submission form:
 > https://docs.google.com/forms/d/e/1FAIpQLScyVnDmyzxRyBxszLUWbwV5kVbpmZJ3JS6oyOxqjALRvhR1kg/viewform
 
 ## Deployment (X Layer mainnet, chain 196)
@@ -15,9 +15,13 @@
   Create via `createCPU(name, symbol, story, supply, mintPrice)`;
   release decisions via `eval(uint256 id, bytes inputs)` — inputs bit-packed
   little-endian (bit0 = client, bit1 = freelancer, bit2 = arbiter).
-- Processor contract address: *tape-out in progress — added here once live.*
-- Circuit ID (2-of-3 majority, 8 NAND): *tape-out in progress — added here once live.*
-- `TapeLockEscrow` / `TapeLockGuardian`: *deploying after tape-out.*
+- Processor contract address:
+  `0x1a8E0b1faB1C26a858566b16547360d3D7852263` (circuits contract; transistors
+  `0xF0Ae9Bc0E3deBe4bEf7541c0c47D5f8f0DB3791c`).
+- Circuit ID (2-of-3 majority, 8 NAND): **1** — 8/8 MAJ vectors verified
+  on-chain (eval 0x00–0x07 → 0 0 0 1 0 1 1 1).
+- `TapeLockGuardian`: `0x2B26dDDD0e70Dd008cEe7C871432078bEE585648` ·
+  `TapeLockEscrow`: `0x76a403B7982146166d790bc9E719cfD209EaFf87`.
 - Live demo: https://flying-mandolin-l62uedo.tmp.now (env mainnet wired in M4).
 - Demo video (≤3 min): *recording 7 Dec (M5).*
 
