@@ -16,7 +16,7 @@
   release decisions via `eval(uint256 id, bytes inputs)` — inputs bit-packed
   little-endian (bit0 = client, bit1 = freelancer, bit2 = arbiter).
 - Processor contract address: *tape-out in progress — added here once live.*
-- Circuit ID (2-of-3 majority, 6 NAND): *tape-out in progress — added here once live.*
+- Circuit ID (2-of-3 majority, 8 NAND): *tape-out in progress — added here once live.*
 - `TapeLockEscrow` / `TapeLockGuardian`: *deploying after tape-out.*
 - Live demo: https://flying-mandolin-l62uedo.tmp.now (env mainnet wired in M4).
 - Demo video (≤3 min): *recording 7 Dec (M5).*
@@ -57,8 +57,7 @@ logic, not deployer-controlled code.
 
 - **Chain:** OKX X Layer mainnet (chain ID 196). Testnet (1952) for early
   contract tests where possible — note: the TapeOut factory lives on mainnet.
-- **Circuits:** TapeOut protocol — 2-of-3 majority gate, 6 two-input NAND
-  gates (see `circuits/2of3-majority.md`). Processor created via the
+- **Circuits:** TapeOut protocol — 2-of-3 majority gate, 6 two-input NAND gates of logic (8 in the taped-out netlist, incl. 2 output buffers; see `circuits/2of3-majority.md`). Processor created via the
   official factory `0x1f09daefa827f02cbb40967cc91b259763760761` (verified
   live via public RPC, 2 Dec 2026).
 - **Contracts:** Solidity + Foundry (`contracts/`). Guardian pattern:
