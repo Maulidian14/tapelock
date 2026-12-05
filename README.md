@@ -22,7 +22,7 @@
   on-chain (eval 0x00–0x07 → 0 0 0 1 0 1 1 1).
 - `TapeLockGuardian`: `0x2B26dDDD0e70Dd008cEe7C871432078bEE585648` ·
   `TapeLockEscrow`: `0x76a403B7982146166d790bc9E719cfD209EaFf87`.
-- Live demo: https://flying-mandolin-l62uedo.tmp.now (env mainnet wired in M4).
+- Live demo: https://tapelock.vercel.app (env mainnet wired in M4; new Vercel project from GitHub repo, 5 Dec).
 - Demo video (≤3 min): *recording 7 Dec (M5).*
 
 ## The problem
