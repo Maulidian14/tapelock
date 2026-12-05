@@ -1,7 +1,25 @@
 # TapeLock — milestone escrow gated by a taped-out circuit
 
 > OKX X Layer TapeOut Accelerate hackathon (16 Oct – 7 Dec 2026) — solo entry.
-> Submit deadline: **7 Dec 2026 23:59 UTC (8 Dec 06:59 WIB)**. Status: **M0 kickoff — design + scaffold, day 1 (2 Dec 2026)**.
+> Submit deadline: **7 Dec 2026 23:59 UTC (8 Dec 06:59 WIB)**. Status: **M4 in
+> progress (5 Dec 2026)** — contracts + frontend done (27/27 tests), tape-out +
+> mainnet deploy next; submission form:
+> https://docs.google.com/forms/d/e/1FAIpQLScyVnDmyzxRyBxszLUWbwV5kVbpmZJ3JS6oyOxqjALRvhR1kg/viewform
+
+## Deployment (X Layer mainnet, chain 196)
+
+- TapeOut factory (reference):
+  `0x1f09daefa827f02cbb40967cc91b259763760761` — ERC-1967 proxy, still
+  upgradeable (3/5 multisig); implementation
+  `0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a` (verified live 5 Dec 2026).
+  Create via `createCPU(name, symbol, story, supply, mintPrice)`;
+  release decisions via `eval(uint256 id, bytes inputs)` — inputs bit-packed
+  little-endian (bit0 = client, bit1 = freelancer, bit2 = arbiter).
+- Processor contract address: *tape-out in progress — added here once live.*
+- Circuit ID (2-of-3 majority, 6 NAND): *tape-out in progress — added here once live.*
+- `TapeLockEscrow` / `TapeLockGuardian`: *deploying after tape-out.*
+- Live demo: https://flying-mandolin-l62uedo.tmp.now (env mainnet wired in M4).
+- Demo video (≤3 min): *recording 7 Dec (M5).*
 
 ## The problem
 
